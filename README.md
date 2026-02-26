@@ -14,7 +14,17 @@ A Claude Code skill that writes email marketing campaigns and drafts the email d
 ## Requirements
 
 - [Claude Code](https://claude.ai/claude-code) (this is a Claude Code skill)
-- Figma MCP (optional — falls back to design spec document)
+- [Brand Voice skill](https://github.com/hostdgtl/brand-voice) — loaded first for voice consistency
+- **Figma Remote MCP** (optional but recommended) — enables direct HTML-to-Figma design capture. Without it, the agent outputs a design spec document instead and offers to walk you through installation.
+
+Install Figma Remote MCP:
+```bash
+# User level (all projects)
+claude mcp add --transport http figma-remote https://mcp.figma.com/mcp
+
+# Or project level (this repo only)
+claude mcp add --transport http figma-remote https://mcp.figma.com/mcp -s project
+```
 
 No Python dependencies. This skill runs entirely within Claude Code.
 
