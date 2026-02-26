@@ -186,6 +186,22 @@ Present all copy to the user for approval before designing.
 
 Once copy is approved, draft the email template in Figma via MCP.
 
+### How the Figma capture pipeline works
+
+The Figma Remote MCP doesn't create designs from scratch — it captures rendered web pages and converts them into Figma layers. The workflow:
+
+1. **Build the email as HTML.** Write a styled HTML file with all layout, fonts, colours, and spacing from the brand guidelines. This is the design step — the browser is the canvas.
+2. **Serve it locally.** Start a local HTTP server (e.g., `npx http-server . -p 8765`) so the page is accessible at `http://localhost:8765/filename.html`. File URLs (`file://`) are not supported.
+3. **Inject the capture script.** Temporarily add this to the HTML `<head>`:
+   ```html
+   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+   ```
+4. **Call `generate_figma_design`** via Figma MCP to get a `captureId`, then open the page in the browser with the capture hash parameters. The MCP tool returns the exact URL format needed.
+5. **Poll for completion.** Call `generate_figma_design` with the `captureId` every 5 seconds until status is `completed`. The response includes a Figma claim URL.
+6. **Clean up.** Remove the capture script from the HTML. Present the Figma link to the user.
+
+For multi-email sequences, capture the first email as a new file, then use `outputMode: 'existingFile'` with the returned `fileKey` for subsequent emails — each gets its own `captureId` but lands in the same Figma file.
+
 ### 5a. Locate the Workspace
 Ask which Figma file and page. Check for existing email templates or brand components.
 
