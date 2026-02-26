@@ -189,12 +189,14 @@ Once copy is approved, draft the email template in Figma via MCP.
 ### 5a. Locate the Workspace
 Ask which Figma file and page. Check for existing email templates or brand components.
 
-### 5b. Check for Brand Components
-Via Figma MCP, look for:
-- Brand colour styles
-- Typography styles
-- Logo components
-- Email template frames (if any exist)
+### 5b. Check for Brand Guidelines
+Search `references/` for brand guidelines, style guides, or design specs. Extract:
+- Brand colours (hex values)
+- Typography (font families, sizes, weights)
+- Logo usage rules
+- Existing email design patterns or templates
+
+Use these as the foundation for the email design. If no brand guidelines exist in `references/`, ask the user for colour, font, and logo details before proceeding.
 
 ### 5c. Create the Email Frame
 Standard email width: **600px**.
@@ -242,14 +244,14 @@ Each email = separate frame, same Figma page. Visual consistency across the sequ
 
 ### 5h. When Figma MCP Is Unavailable
 
-Produce a design spec document instead. See `assets/email-design-spec.md` for the template. Include:
-- Layout structure (single/two column)
-- Exact colours (hex values from brand profile)
-- Typography specs
-- CTA button specs
-- Hero image concept
-- Section spacing
-- Mobile considerations
+If Figma MCP is not connected, flag this with the user before falling back:
+
+1. **Inform the user:** *"Figma MCP isn't connected, so I can't draft the design directly in Figma. I'd recommend installing it — it takes about a minute."*
+2. **Walk through installation.** Ask the user whether they want it at user level (all projects) or project level (this repo only), then guide them through:
+   - **User level:** `claude mcp add --transport http figma-remote https://mcp.figma.com/mcp` — adds to `~/.claude/settings.json`
+   - **Project level:** `claude mcp add --transport http figma-remote https://mcp.figma.com/mcp -s project` — adds to `.mcp.json` in the repo root
+3. **After installation:** Restart Claude Code, confirm the Figma MCP tools are available, then proceed with Step 5 (design in Figma) as normal.
+4. **If the user declines installation:** Proceed without Figma. Produce a design spec document instead using `assets/email-design-spec.md` as the template. Include layout structure, exact colours (hex), typography specs, CTA button specs, hero image concept, section spacing, and mobile considerations.
 
 ---
 
